@@ -1,7 +1,8 @@
 {
   "name": "Hospital Management System (C++17 + MySQL 8)",
   "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y mysql-server default-libmysqlclient-dev && sudo service mysql start && sudo mysql -e \"ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY ''; FLUSH PRIVILEGES;\" && mysql -u root < sql/database.sql && mysql -u root < sql/sample_data.sql && g++ -std=c++17 -O2 -Iinclude $(mysql_config --cflags) src/*.cpp $(mysql_config --libs) -o HospitalManagementSystem",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y mysql-server default-libmysqlclient-dev && sudo service mysql start && sudo mysql -e \"ALTER USER 'root'@'localhost' IDENTIFIED WITH caching_sha2_password BY ''; FLUSH PRIVILEGES;\" && mysql -h 127.0.0.1 -u root < sql/database.sql && mysql -h 127.0.0.1 -u root < sql/sample_data.sql && g++ -std=c++17 -O2 -Iinclude $(mysql_config --cflags) src/*.cpp $(mysql_config --libs) -o HospitalManagementSystem",
+  "postStartCommand": "sudo service mysql start",
   "customizations": {
     "vscode": {
       "extensions": [
