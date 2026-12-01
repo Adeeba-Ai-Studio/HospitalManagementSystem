@@ -1,0 +1,25 @@
+# Compiled binaries and object files
+*.exe
+*.o
+*.obj
+*.a
+*.dll
+*.lib
+build/
+
+# Dev-C++ generated artifacts
+Makefile.win
+*.layout
+
+# Runtime backups and local DB credentials override
+backups/*.csv
+backups/*.sql
+!backups/.gitkeep
+
+# IDE & OS files
+.vscode/
+.vs/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
