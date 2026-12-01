@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Management System — C++17, DSA &amp; MySQL 8</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c2e;
+      --surface-2: #18253d;
+      --border: #243554;
+      --text: #e6eefb;
+      --muted: #9fb2d4;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #13213a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(34,197,94,0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin-bottom: 28px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+    }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 10px; }
+    .subtitle { color: var(--muted); max-width: 780px; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 600;
+      text-decoration: none; font-size: 14px; transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent-2); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .notice {
+      margin-top: 18px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a; font-size: 13.5px;
+    }
+    h2 { font-size: 1.35rem; margin: 28px 0 14px; color: #f8fafc; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 8px; color: var(--accent); }
+    .card p, .card li { font-size: 14px; color: var(--muted); }
+    .card ul { padding-left: 18px; }
+    pre {
+      background: #080e1a; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; overflow-x: auto; font-size: 13px; color: #cbd5e1; margin-top: 10px;
+    }
+    table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      font-size: 14px;
+    }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-2); color: var(--accent); font-weight: 600; }
+    td { color: var(--muted); }
+    code { color: #7dd3fc; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">C++17</span>
+        <span class="badge">Dev-C++ Compatible</span>
+        <span class="badge">MySQL Server 8</span>
+        <span class="badge">Prepared Statements (MYSQL_STMT)</span>
+        <span class="badge">Native DSA &amp; OOP</span>
+      </div>
+      <h1>Hospital Management System</h1>
+      <p class="subtitle">
+        A complete modular C++17 console application backed by MySQL Server 8 (<code>hospital_management_db</code>)
+        with custom Data Structures &amp; Algorithms, OOP inheritance, RAII prepared statements, live dashboard metrics,
+        and CSV/SQL file backups.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://codespaces.new/Adeeba-Ai-Studio/HospitalManagementSystem" target="_blank" rel="noopener">
+          ▶ Run Live C++ &amp; MySQL 8 App in Browser (GitHub Codespaces)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem" target="_blank" rel="noopener">
+          View Source Code &amp; Download on GitHub
+        </a>
+      </div>
+      <div class="notice">
+        <strong>How running on GitHub works:</strong> GitHub Pages hosts this static project portal, while the
+        actual C++17 + MySQL 8 backend executes natively on Windows (Dev-C++) or directly in your browser via
+        <strong>GitHub Codespaces</strong> (click the green button above, then run <code>./HospitalManagementSystem</code>).
+      </div>
+    </header>
+
+    <h2>Core System Modules</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Authentication &amp; Live Dashboard</h3>
+        <p>Pure C++17 SHA-256 password hashing, role-based access (<code>ADMIN</code>, <code>DOCTOR</code>, <code>RECEPTIONIST</code>), and real-time counts/revenue queried from MySQL.</p>
+      </div>
+      <div class="card">
+        <h3>Patient &amp; Doctor CRUD</h3>
+        <p>Add, view, search, update, and delete (with confirmation) backed by MySQL prepared statements and synced with in-memory data structures.</p>
+      </div>
+      <div class="card">
+        <h3>Appointments &amp; Medical Records</h3>
+        <p>Book/reschedule/cancel appointments, manage live FIFO waiting queues, and store diagnoses, prescriptions, notes, and follow-up dates.</p>
+      </div>
+      <div class="card">
+        <h3>Reports &amp; File Backups</h3>
+        <p>Live MySQL department workload &amp; blood-group reports, plus timestamped CSV and SQL backup export, preview, and restore via <code>&lt;fstream&gt;</code>.</p>
+      </div>
+    </div>
+
+    <h2>Native C++17 DSA Implementations</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Data Structures</h3>
+        <ul>
+          <li><code>DynamicArray&lt;T&gt;</code> (raw pointer + Rule of Five)</li>
+          <li><code>PatientLinkedList</code> (Singly Linked List)</li>
+          <li><code>AppointmentQueue</code> (FIFO Waiting Queue)</li>
+          <li><code>ActivityStack</code> (LIFO Session Activity Log)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Algorithms &amp; Recursion</h3>
+        <ul>
+          <li>Linear Search (<code>PatientLinkedList</code> &amp; arrays)</li>
+          <li>Binary Search (iterative &amp; recursive on sorted IDs)</li>
+          <li>Bubble Sort &amp; Selection Sort with step counters</li>
+          <li>Recursive node count, reverse display &amp; fee sum</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>MySQL Database Schema (<code>hospital_management_db</code>)</h2>
+    <table>
+      <thead>
+        <tr><th>Table</th><th>Primary Key</th><th>Relationships &amp; Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users</code></td><td><code>user_id</code></td><td>Staff login credentials (SHA-256) &amp; roles</td></tr>
+        <tr><td><code>departments</code></td><td><code>department_id</code></td><td>Hospital departments, location, head doctor</td></tr>
+        <tr><td><code>doctors</code></td><td><code>doctor_id</code></td><td>FK <code>department_id</code> &rarr; <code>departments</code>, specialization, fee, status</td></tr>
+        <tr><td><code>patients</code></td><td><code>patient_id</code></td><td>Demographics, blood group, contact, emergency phone</td></tr>
+        <tr><td><code>appointments</code></td><td><code>appointment_id</code></td><td>FKs to <code>patients</code> &amp; <code>doctors</code>, queue position, status</td></tr>
+        <tr><td><code>medical_records</code></td><td><code>record_id</code></td><td>FKs to <code>patients</code>, <code>doctors</code>, optional <code>appointments</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Demo Accounts &amp; Quick Start</h2>
+    <pre>+-------------------+-------------+--------------+
+| Username          | Password    | Role         |
++-------------------+-------------+--------------+
+| admin             | admin123    | ADMIN        |
+| dr.carter         | doctor123   | DOCTOR       |
+| reception         | recept123   | RECEPTIONIST |
++-------------------+-------------+--------------+
+
+# In GitHub Codespaces terminal:
+./HospitalManagementSystem</pre>
+
+    <footer>
+      Repository: <a href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem">github.com/Adeeba-Ai-Studio/HospitalManagementSystem</a>
+      &middot; Docs: <a href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem/blob/main/README.md">README</a>
+      &middot; <a href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem/blob/main/docs/ER_DIAGRAM.md">ER Diagram</a>
+      &middot; <a href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem/blob/main/docs/TEST_CASES.md">Test Cases</a>
+    </footer>
+  </div>
+</body>
+</html>
