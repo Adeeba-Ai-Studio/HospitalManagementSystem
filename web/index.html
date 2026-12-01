@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedCore HMS — Hospital Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login View -->
+  <section id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon" aria-hidden="true">+</div>
+        <div>
+          <h1>MedCore HMS</h1>
+          <p>Hospital Management System &middot; DSA &amp; Clinical Operations</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" placeholder="Enter username (e.g. admin)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In to Workspace</button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-title">Quick Demo Role Login</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-chip" data-user="admin" data-pass="admin123">
+            <strong>Admin</strong>
+            <span>admin / admin123</span>
+          </button>
+          <button type="button" class="demo-chip" data-user="dr.carter" data-pass="doctor123">
+            <strong>Doctor</strong>
+            <span>dr.carter / doctor123</span>
+          </button>
+          <button type="button" class="demo-chip" data-user="reception" data-pass="recept123">
+            <strong>Receptionist</strong>
+            <span>reception / recept123</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="login-footer">
+        <span>Browser Persistence + Native DSA (Linked List, FIFO Queue, LIFO Stack, Binary Search, Sort)</span>
+        <a href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem" target="_blank" rel="noopener">GitHub Repo &amp; C++17 Source</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon small">+</div>
+        <div>
+          <div class="brand-name">MedCore HMS</div>
+          <div class="brand-sub">Clinical &amp; DSA Suite</div>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div id="user-avatar" class="user-avatar">AD</div>
+        <div class="user-meta">
+          <div id="user-fullname" class="user-name">System Administrator</div>
+          <span id="user-role-badge" class="role-badge">ADMIN</span>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn btn-ghost btn-full" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle Menu">&#9776;</button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="topbar-sub">Real-time clinical operations</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="dsa-pills" title="Live In-Memory Data Structures">
+            <span class="dsa-pill">LinkedList: <strong id="pill-ll">0</strong></span>
+            <span class="dsa-pill">FIFO Queue: <strong id="pill-q">0</strong></span>
+            <span class="dsa-pill">LIFO Stack: <strong id="pill-st">0</strong></span>
+          </div>
+          <a class="btn btn-outline btn-sm" href="https://github.com/Adeeba-Ai-Studio/HospitalManagementSystem" target="_blank" rel="noopener">GitHub C++ Repo</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
